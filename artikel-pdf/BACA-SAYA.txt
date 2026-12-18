@@ -1,1 +1,2 @@
- 
+Taruh file PDF artikel di folder ini, lalu isi  pdf:"artikel-pdf/nama-file.pdf"  di js/artikel.js.
+Gunakan nama file huruf kecil tanpa spasi (contoh: adab-membaca-alquran.pdf).
