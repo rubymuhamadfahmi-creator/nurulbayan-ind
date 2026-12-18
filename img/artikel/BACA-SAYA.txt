@@ -1,1 +1,1 @@
- 
+Taruh gambar sampul artikel di folder ini (lebar 1200 px cukup), lalu isi  gambar:"img/artikel/nama-gambar.jpg"  di js/artikel.js.
