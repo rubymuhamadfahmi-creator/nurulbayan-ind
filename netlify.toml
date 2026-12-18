@@ -1,0 +1,81 @@
+# Konfigurasi Netlify — tidak perlu diubah.
+# JS/CSS/HTML selalu dicek ulang (perubahan js/konten.js, videos.js, promo-config.js langsung tampil),
+# gambar & video boleh di-cache lama agar website cepat.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/admin-artikel*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/artikel-pdf/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/admin-video*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Alamat singkat tanpa .html
+[[redirects]]
+  from = "/akademi"
+  to = "/akademi.html"
+  status = 200
+[[redirects]]
+  from = "/dauroh"
+  to = "/dauroh.html"
+  status = 200
+[[redirects]]
+  from = "/maktabah"
+  to = "/maktabah.html"
+  status = 200
+[[redirects]]
+  from = "/wakaf"
+  to = "/wakaf.html"
+  status = 200
+[[redirects]]
+  from = "/privasi"
+  to = "/privasi.html"
+  status = 200
+[[redirects]]
+  from = "/artikel"
+  to = "/artikel.html"
+  status = 200
+[[redirects]]
+  from = "/admin-artikel"
+  to = "/admin-artikel.html"
+  status = 200

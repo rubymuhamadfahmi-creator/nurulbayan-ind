@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Penyusun Artikel — Nurul Bayan Indonesia</title>
+<meta name="theme-color" content="#0a3d1e">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261201a">
+<style>
+body{padding-bottom:60px}
+.ad-top{background:var(--deep);color:#fff;padding:22px 0}
+.ad-top .wrap{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ad-top h1{font-size:1.35rem;margin:0;letter-spacing:-.02em}.ad-top a{color:#9fd8b3;font-weight:600;text-decoration:none}
+.ad{max-width:880px;margin:32px auto 0;display:grid;gap:22px}
+.ad .box{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:24px}
+.ad h2{font-size:1.15rem;margin:0 0 6px;max-width:none;letter-spacing:-.01em}
+.ad .hint{color:var(--mut);font-size:.92rem;margin:0 0 16px}
+.ad label{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px}
+.ad input[type=text],.ad input[type=date],.ad textarea{width:100%;font:500 15px var(--sans);padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ad textarea{min-height:260px;line-height:1.7;resize:vertical}
+.ad .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ad .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:10px 0}.ad .chk input{margin-top:5px}
+.ad .acts{margin-top:16px}
+.ad .mono{font-family:var(--mono);font-size:13px}
+.ad ol{margin:0;padding-left:1.2em;display:grid;gap:8px;color:var(--mut)}.ad ol b{color:var(--ink)}
+#err{padding:12px 16px;border-radius:12px;background:#fde8e8;color:#9b1c1c;font-weight:600}
+.tabs{display:flex;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;background:var(--bg)}
+@media(max-width:640px){.ad .row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ad-top"><div class="wrap"><h1>Penyusun Artikel</h1><a href="artikel.html">← Lihat halaman Artikel</a></div></div>
+<div class="wrap"><div class="ad">
+
+<div class="box">
+<h2>Cara kerja singkat</h2>
+<p class="hint">Halaman ini hanya <b>membuat kode artikel</b> di layar Anda. Website baru berubah setelah Anda menempel kode ke <span class="mono">js/artikel.js</span> dan mengunggah ulang file website.</p>
+<ol><li>Isi data artikel, lalu <b>tulis teksnya</b> atau <b>unggah PDF</b>.</li><li>Tekan <b>Buat kode</b>, lalu <b>Salin kode</b>.</li><li>Tempel di <span class="mono">js/artikel.js</span> (di dalam tanda <span class="mono">[ ]</span>). Jika memakai PDF, simpan PDF di folder <span class="mono">artikel-pdf/</span>.</li><li>Unggah ulang website — artikel langsung tampil.</li></ol>
+</div>
+
+<div class="box">
+<h2>1. Data artikel</h2>
+<label for="f-judul">Judul *</label><input id="f-judul" type="text" placeholder="Contoh: Adab Membaca Al-Qur’an" autocomplete="off">
+<div class="row"><div><label for="f-penulis">Penulis</label><input id="f-penulis" type="text" placeholder="Contoh: Tim Nurul Bayan"></div><div><label for="f-kat">Kategori</label><input id="f-kat" type="text" placeholder="Contoh: Adab"></div></div>
+<div class="row"><div><label for="f-tgl">Tanggal</label><input id="f-tgl" type="date"></div><div><label for="f-id">Alamat artikel (otomatis)</label><input id="f-id" type="text" class="mono" placeholder="adab-membaca-alquran"></div></div>
+<label for="f-ring">Ringkasan (opsional, 1–2 kalimat)</label><input id="f-ring" type="text" placeholder="Tampil di daftar artikel dan hasil pencarian">
+<label for="f-img">Gambar sampul (opsional)</label><input id="f-img" type="text" class="mono" placeholder="img/artikel/nama-gambar.jpg">
+</div>
+
+<div class="box">
+<h2>2. Isi artikel</h2>
+<p class="hint">Tulis langsung di kolom bawah, <b>atau</b> unggah PDF agar teksnya diambil otomatis (lalu bisa Anda rapikan).</p>
+<div class="drop"><label for="f-pdf" style="margin:0 0 8px">Unggah PDF (opsional)</label><input id="f-pdf" type="file" accept="application/pdf"><p id="pdf-status" class="hint" style="margin:10px 0 0"></p>
+<div id="pdf-opts" hidden style="text-align:left;margin-top:10px">
+<label class="chk"><input id="f-keep" type="checkbox" checked><span>Sertakan PDF asli agar pembaca bisa membuka dan mengunduhnya</span></label>
+<label class="chk"><input id="f-pdfonly" type="checkbox"><span>Tampilkan PDF saja (tanpa teks). Pilih ini untuk PDF hasil pindai/gambar.</span></label></div></div>
+<label for="f-isi">Teks artikel</label>
+<textarea id="f-isi" placeholder="Tulis atau tempel artikel di sini.&#10;&#10;Pisahkan paragraf dengan satu baris kosong.&#10;## Subjudul&#10;- butir daftar&#10;&gt; kutipan&#10;**tebal**  *miring*"></textarea>
+<p class="hint" style="margin-top:8px">Format: paragraf dipisah satu baris kosong · <span class="mono">## Subjudul</span> · <span class="mono">- butir</span> · <span class="mono">&gt; kutipan</span> · <span class="mono">**tebal**</span> · paragraf Arab otomatis kanan-ke-kiri.</p>
+<div class="acts"><button class="btn btn-o" id="btn-prev" type="button">Pratinjau</button><button class="btn btn-p" id="btn-make" type="button">Buat kode</button></div>
+<p id="err" hidden style="margin-top:14px"></p>
+</div>
+
+<div class="box" id="prev" hidden><h2>Pratinjau</h2><article class="art-text" id="prev-body"></article></div>
+
+<div class="box" id="res" hidden>
+<h2>3. Kode siap pakai</h2>
+<p class="hint">Salin, lalu tempel di <span class="mono">js/artikel.js</span> tepat setelah tanda <span class="mono">[</span> (artikel terbaru boleh di atas).</p>
+<textarea id="out" class="mono" readonly style="min-height:240px"></textarea>
+<div class="acts"><button class="btn btn-p" id="btn-copy" type="button">Salin kode</button><button class="btn btn-o" id="dl-pdf" type="button" hidden>Unduh PDF</button></div>
+<p class="hint" id="st-pdf" style="margin-top:14px" hidden>Simpan PDF di folder <span class="mono">artikel-pdf/</span> dengan nama <b class="mono" id="st-fname"></b>, lalu unggah ulang website.</p>
+</div>
+
+</div></div>
+<script src="js/artikel-render.js?v=20261201a"></script>
+<script src="js/admin-artikel.js?v=20261201a"></script>
+</body>
+</html>
