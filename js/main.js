@@ -5,7 +5,7 @@ var d=document,root=d.documentElement,nav=d.getElementById('nav'),menu=d.getElem
 /* tautan lama (#dauroh, #harga, dst.) dari versi satu halaman -> halaman Dauroh */
 if(d.body.dataset.page==='home'){
  var h=decodeURIComponent(location.hash.slice(1));
- if(['dauroh','apa','paket','harga','ketentuan','daftar'].indexOf(h)>-1){location.replace('dauroh.html'+(h==='dauroh'?'':'#'+h));return}
+ if(['dauroh','apa','paket','harga','ketentuan','daftar'].indexOf(h)>-1){location.replace('dauroh'+(h==='dauroh'?'':'#'+h));return}
 }
 
 /* navigasi */
