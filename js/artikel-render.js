@@ -33,7 +33,7 @@ var ALL=(window.NBI_ARTIKEL||[]).filter(function(a){return a&&a.judul&&(a.isi||s
  var o={};for(var k in a)o[k]=a[k];o.id=slug(a.id||a.judul);return o});
 ALL.sort(function(x,y){return String(y.tanggal||'').localeCompare(String(x.tanggal||''))});
 var BYID={};ALL.forEach(function(a){BYID[a.id]=a});
-function href(a){return 'artikel.html?id='+encodeURIComponent(a.id)}
+function href(a){return 'fawaid.html?id='+encodeURIComponent(a.id)}
 
 /* menu & footer: sembunyikan bila belum ada artikel */
 d.querySelectorAll('[data-art]').forEach(function(x){x.hidden=!ALL.length});
@@ -66,7 +66,7 @@ function showList(){
  function paint(){var s=(q.value||'').toLowerCase().trim();grid.textContent='';var n=0;
   ALL.forEach(function(a){if(cat&&a.kategori!==cat)return;
    if(s&&(a.judul+' '+(a.kategori||'')+' '+(a.penulis||'')+' '+excerpt(a)+' '+plain(a.isi)).toLowerCase().indexOf(s)<0)return;grid.appendChild(card(a));n++});
-  empty.hidden=n>0;if(!n){empty.querySelector('h3').textContent='Artikel tidak ditemukan';empty.querySelector('p').textContent='Coba kata kunci atau kategori lain.'}}
+  empty.hidden=n>0;if(!n){empty.querySelector('h3').textContent='Fawaid tidak ditemukan';empty.querySelector('p').textContent='Coba kata kunci atau kategori lain.'}}
  function chip(label,val){var b=el('button',null,label);b.type='button';if(val===cat)b.className='on';b.onclick=function(){cat=val;[].forEach.call(chips.children,function(x){x.className=''});b.className='on';paint()};chips.appendChild(b)}
  if(cats.length>1){chip('Semua','');cats.forEach(function(c){chip(c,c)})}
  q.addEventListener('input',paint);paint()}
@@ -82,7 +82,7 @@ function showRead(a){
  /* hero */
  var h1=$('art-h1');h1.textContent=a.judul;h1.className='art-title';$('art-lead').textContent=a.ringkasan||'';if(!a.ringkasan)$('art-lead').hidden=true;
  var pill=$('art-pill');if(a.kategori){pill.lastChild.textContent=a.kategori}else pill.hidden=true;
- var cr=$('art-crumb');cr.textContent='';var a1=el('a',null,'Nurul Bayan Indonesia');a1.href='index.html';var a2=el('a',null,'Artikel');a2.href='artikel.html';
+ var cr=$('art-crumb');cr.textContent='';var a1=el('a',null,'Nurul Bayan Indonesia');a1.href='/';var a2=el('a',null,'Fawaid');a2.href='fawaid.html';
  cr.appendChild(a1);cr.appendChild(el('i',null,'/'));cr.appendChild(a2);cr.appendChild(el('i',null,'/'));cr.appendChild(el('span',null,a.judul.length>44?a.judul.slice(0,42)+'…':a.judul));
  var hm=$('art-hmeta');hm.textContent='';[a.penulis?'Oleh '+a.penulis:'',dt,mn?mn+' menit baca':''].forEach(function(t){if(t)hm.appendChild(el('span',null,t))});
  /* gambar */
@@ -98,7 +98,7 @@ function showRead(a){
  var pf=safeUrl(a.pdf),pb=$('art-pdf');
  if(pf){pb.hidden=false;var fr=$('art-pdf-frame');fr.src=pf+'#view=FitH';fr.title='PDF: '+a.judul;
   $('art-pdf-open').href=pf;$('art-pdf-dl').href=pf;$('art-pdf-dl').setAttribute('download','');
-  if(!a.isi)$('art-pdf-h').textContent='Baca artikel (PDF)'}
+  if(!a.isi)$('art-pdf-h').textContent='Baca fawaid (PDF)'}
  /* bagikan */
  var msg=a.judul+' — Nurul Bayan Indonesia\n'+url;
  $('art-wa').href='https://wa.me/?text='+encodeURIComponent(msg);
