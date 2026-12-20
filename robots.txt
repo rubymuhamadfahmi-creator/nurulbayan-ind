@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin-artikel.html
 
-Sitemap: https://anbi.diskon.cloud/sitemap.xml
+Sitemap: https://nurulbayanindonesia.com/sitemap.xml
