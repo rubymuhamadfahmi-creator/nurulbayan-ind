@@ -41,7 +41,7 @@ if('IntersectionObserver' in window){
    Bila tidak (internet lambat / CDN gangguan), otomatis memakai versi CSS/JS biasa. Tulisan tetap terbaca. */
 var GS_BASE='https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/'; /* ganti ke 'js/vendor/' bila file GSAP disimpan sendiri */
 var gsReady=new Promise(function(res){
- if(rm||!('IntersectionObserver' in window)){res(false);return}
+ if(1){res(false);return}
  var files=['gsap.min.js','ScrollTrigger.min.js','ScrambleTextPlugin.min.js'],n=0,fin=false,tm;
  function end(ok){if(fin)return;fin=true;clearTimeout(tm);
   if(ok&&window.gsap&&window.ScrollTrigger&&window.ScrambleTextPlugin){try{gsap.registerPlugin(ScrollTrigger,ScrambleTextPlugin);res(true);return}catch(e){}}
@@ -53,7 +53,7 @@ var gsReady=new Promise(function(res){
 /* judul hero: huruf naik bergantian (sekali saat halaman dibuka) */
 var h1=d.querySelector('.hero h1');
 if(h1){
- if(rm){h1.classList.add('nbi-ok')}
+ if(1){h1.classList.add('nbi-ok')}
  else{(function(){
   var label=h1.textContent.replace(/\s+/g,' ').trim(),idx=0;h1.setAttribute('aria-label',label);
   /* tanda baca yang menempel pada elemen (mis. "mudah,") dijaga satu baris */
@@ -85,7 +85,7 @@ if(h1){
 }
 
 /* judul bagian: huruf diacak sebentar lalu tersusun jadi teks asli */
-if(!rm&&'IntersectionObserver' in window){
+if(0){
  var LW='abcdefghijklmnopqrstuvwxyz',UP='ABCDEFGHIJKLMNOPQRSTUVWXYZ',so2=null;
  var heads=[].slice.call(d.querySelectorAll('main section:not(.hero) h2')).filter(function(h){return !h.children.length&&h.textContent.trim().length>3});
  var rnd=function(T){return T.replace(/[A-Za-z]/g,function(ch){var s=ch===ch.toUpperCase()?UP:LW;return s.charAt(Math.floor(Math.random()*26))})};
