@@ -35,12 +35,14 @@ window.NBI_KONTEN={
  legalitas:[
  ],
 
- /* Halaman Wakaf. target & terkumpul dalam jumlah paket (0 = progres disembunyikan).
-    laporan = tautan laporan penyaluran (kosong = disembunyikan). */
- wakaf:{
-  target:0,
-  terkumpul:0,
-  rekening:{bank:"",nomor:"",atasNama:""},
+  wakaf:{
+  target:1000,
+  terkumpul:300,
+  rekening:{
+    bank:"Bank Muamalat",
+    nomor:"3410035195",
+    atasNama:"Wakaf Nurul Bayan"
+  },
   laporan:""
  }
 };
