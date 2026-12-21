@@ -211,3 +211,81 @@ footer h4{font-family:var(--serif);color:var(--gold);font-size:1.02rem;letter-sp
  :root[data-theme=auto] .hero h1,:root[data-theme=auto] .brand,:root[data-theme=auto] .lv b,:root[data-theme=auto] .stat b,:root[data-theme=auto] .card .ar,:root[data-theme=auto] .btn-g,:root[data-theme=auto] .ibtn{color:#e9f0ea}
  :root[data-theme=auto] .menu a,:root[data-theme=auto] .bnav a{color:#d6e2da}
 }
+/* =====================================================================
+   15. PENYEGARAN VISUAL — ritme, editorial, aksen emas
+   Tempel di akhir theme.css. Tidak mengubah aturan di atas.
+   ===================================================================== */
+
+/* Ritme latar bergantian: krem → putih → krem muda → putih → gelap */
+section.alt{background:#fff}
+section.alt + section:not(.alt):not(.dark):not(.hero){background:#F3F1E7}
+section.hero + .stats + .subnav + section:not(.alt):not(.dark){background:var(--bg)}
+
+/* Garis emas pendek di atas judul seksi (tidak untuk hero) */
+main section:not(.hero) > .wrap > h2::before{
+  content:"";display:block;width:48px;height:2px;background:var(--gold);
+  margin:0 auto 18px;
+}
+main section:not(.hero) > .wrap > .lab{justify-content:center}
+
+/* Hero beranda: aksen garis emas vertikal di kiri teks */
+.hero.home .hx{position:relative;padding-left:28px}
+.hero.home .hx::before{
+  content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;
+  background:linear-gradient(180deg,var(--gold),rgba(198,166,107,0));
+}
+
+/* Poster hero: bingkai tumpuk emas */
+.hfig{position:relative;z-index:1}
+.hfig::after{
+  content:"";position:absolute;inset:14px -14px -14px 14px;
+  border:2px solid var(--gold);border-radius:20px;z-index:-1;
+}
+
+/* Statistik: jadikan satu pita bersatu dengan garis emas atas */
+.stats .sg{
+  gap:0;border:1px solid var(--line);border-top:3px solid var(--gold);
+  border-radius:var(--r);overflow:hidden;background:var(--surf);
+  box-shadow:0 22px 44px -26px var(--glow);
+}
+.stats .stat{
+  border:0;border-right:1px solid var(--line);border-radius:0;
+  border-top:0;box-shadow:none;background:transparent;
+}
+.stats .stat:last-child{border-right:0}
+.stats .stat b{font-size:clamp(1.8rem,3vw,2.4rem)}
+
+/* Seksi "Mengapa": daftar editorial bernomor, bukan kotak-kotak */
+#mengapa .dg{grid-template-columns:1fr;gap:0;margin-top:36px}
+#mengapa .tile{
+  display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:baseline;
+  background:transparent;border:0;border-top:1px solid var(--line);
+  border-radius:0;padding:26px 0;box-shadow:none;
+}
+#mengapa .tile:hover{transform:none;border-color:var(--line);box-shadow:none}
+#mengapa .tile b{
+  font:700 2.6rem/1 var(--serif);color:var(--gold);margin:0;letter-spacing:-.02em;
+}
+#mengapa .tile h3{font-size:1.35rem;margin:0 0 6px}
+#mengapa .tile p{margin:0;max-width:60ch;color:var(--mut)}
+
+/* Kartu unit (4 unit): pita warna berbeda per unit + ikon Arab lebih besar */
+.svc.four .card{border-top:4px solid var(--gold)}
+.svc.four .card.c-a{border-top-color:var(--emerald)}
+.svc.four .card.c-d{border-top-color:var(--gold)}
+.svc.four .card.c-m{border-top-color:var(--green)}
+.svc.four .card.c-w{border-top-color:#8A6A22}
+.svc.four .card .ar{font-size:2.4rem;opacity:.9;line-height:1.15}
+.svc.four .card h3{font-size:1.3rem}
+
+/* Transisi halus + anchor tidak tertutup header/topbar */
+.tile,.card,.stat,.pc,.bk,.qa{transition:transform .25s,border-color .25s,box-shadow .25s}
+section{scroll-margin-top:calc(var(--nav-h) + var(--top-h) + 16px)}
+@media (max-width:700px){section{scroll-margin-top:calc(var(--nav-h) + 14px)}}
+
+/* Mode gelap: jaga ritme latar & aksen emas tetap terbaca */
+:root[data-theme=dark] section.alt + section:not(.alt):not(.dark):not(.hero),
+@media (prefers-color-scheme:dark){:root[data-theme=auto] section.alt + section:not(.alt):not(.dark):not(.hero){background:var(--bg)}}
+:root[data-theme=dark] section.alt + section:not(.alt):not(.dark):not(.hero){background:var(--bg)}
+:root[data-theme=dark] #mengapa .tile b{color:var(--gold-d)}
+@media (prefers-color-scheme:dark){:root[data-theme=auto] #mengapa .tile b{color:var(--gold-d)}}
