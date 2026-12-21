@@ -291,42 +291,63 @@ section{scroll-margin-top:calc(var(--nav-h) + var(--top-h) + 16px)}
   :root[data-theme=auto] #mengapa .tile b{color:var(--gold-d)}
 }
 /* =====================================================================
-   16. PERBAIKAN MOBILE — menu, subnav, art-bar, topbar, bnav aktif
+   16. NAVIGASI BAWAH HP (bnav) + PERBAIKAN MOBILE
    ===================================================================== */
 
-/* Menu dropdown: hindari bentrok inset (style.css) vs top (theme.css) */
+/* --- Posisi mobile: menu, subnav, art-bar, topbar --- */
 @media (max-width:980px){
   .menu{inset:auto 0 auto}
 }
-
-/* Subnav sticky di tablet: jangan tumpang tindih dengan nav + topbar */
 @media (min-width:701px) and (max-width:980px){
   .subnav{top:calc(var(--nav-h) + var(--top-h))}
 }
-
-/* Bilah alat artikel di Fawaid: jangan tertutup nav di HP */
 @media (max-width:720px){
   .art-bar{top:var(--nav-h)}
 }
-
-/* Topbar: sembunyikan kontak kanan di tablet sempit agar tidak terpotong */
 @media (max-width:860px){
   .topbar .tb-r{display:none}
 }
 
-/* Navigasi bawah HP: penanda aktif yang jelas */
-@media (max-width:700px){
-  .bnav a[aria-current=page]{color:var(--deep);background:#eef2ec;font-weight:700}
-  .bnav a[aria-current=page] svg{color:var(--deep)}
-  .bnav a[aria-current=page]::after{
-    content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
-    width:22px;height:2px;border-radius:2px;background:var(--gold)
-  }
-  .bnav a{position:relative}
+/* --- Navigasi bawah HP: warna & ikon --- */
+.bnav a{position:relative;color:var(--mut)}
+.bnav a svg{flex:none;width:20px;height:20px}
+
+/* Mode terang: ikon lebih tegas */
+.bnav a{color:#425349}
+.bnav a:hover,.bnav a[aria-current=page]{color:var(--deep);background:#eef2ec}
+.bnav a[aria-current=page]{font-weight:700}
+.bnav a[aria-current=page] svg{color:var(--deep)}
+.bnav a[aria-current=page]::after{
+  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:22px;height:2px;border-radius:2px;background:var(--gold)
 }
 
-/* Mode gelap: bnav aktif tetap terbaca */
-:root[data-theme=dark] .bnav a[aria-current=page]{background:rgba(198,166,107,.16);color:#fff}
+/* Mode gelap: ikon TERANG, tidak samar */
+:root[data-theme=dark] .bnav a{color:#d6e2da}
+:root[data-theme=dark] .bnav a[aria-current=page]{
+  color:#fff;background:rgba(198,166,107,.18)
+}
+:root[data-theme=dark] .bnav a[aria-current=page] svg{color:var(--gold)}
+:root[data-theme=dark] .bnav a[aria-current=page]::after{background:var(--gold)}
 @media (prefers-color-scheme:dark){
-  :root[data-theme=auto] .bnav a[aria-current=page]{background:rgba(198,166,107,.16);color:#fff}
+  :root[data-theme=auto] .bnav a{color:#d6e2da}
+  :root[data-theme=auto] .bnav a[aria-current=page]{
+    color:#fff;background:rgba(198,166,107,.18)
+  }
+  :root[data-theme=auto] .bnav a[aria-current=page] svg{color:var(--gold)}
+  :root[data-theme=auto] .bnav a[aria-current=page]::after{background:var(--gold)}
+}
+
+/* Item "Chat" (WhatsApp): selalu menonjol, hijau WhatsApp */
+.bnav a.bnav-chat{color:#1a9a55}
+.bnav a.bnav-chat svg{color:#1a9a55}
+.bnav a.bnav-chat:hover{background:#e6f7ee;color:#0f7a3f}
+.bnav a.bnav-chat:hover svg{color:#0f7a3f}
+:root[data-theme=dark] .bnav a.bnav-chat{color:#4ade80}
+:root[data-theme=dark] .bnav a.bnav-chat svg{color:#4ade80}
+:root[data-theme=dark] .bnav a.bnav-chat:hover{background:rgba(74,222,128,.14)}
+@media (prefers-color-scheme:dark){
+  :root[data-theme=auto] .bnav a.bnav-chat{color:#4ade80}
+  :root[data-theme=auto] .bnav a.bnav-chat svg{color:#4ade80}
+  :root[data-theme=auto] .bnav a.bnav-chat:hover{background:rgba(74,222,128,.14)}
 }
