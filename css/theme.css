@@ -284,8 +284,9 @@ section{scroll-margin-top:calc(var(--nav-h) + var(--top-h) + 16px)}
 @media (max-width:700px){section{scroll-margin-top:calc(var(--nav-h) + 14px)}}
 
 /* Mode gelap: jaga ritme latar & aksen emas tetap terbaca */
-:root[data-theme=dark] section.alt + section:not(.alt):not(.dark):not(.hero),
-@media (prefers-color-scheme:dark){:root[data-theme=auto] section.alt + section:not(.alt):not(.dark):not(.hero){background:var(--bg)}}
 :root[data-theme=dark] section.alt + section:not(.alt):not(.dark):not(.hero){background:var(--bg)}
 :root[data-theme=dark] #mengapa .tile b{color:var(--gold-d)}
-@media (prefers-color-scheme:dark){:root[data-theme=auto] #mengapa .tile b{color:var(--gold-d)}}
+@media (prefers-color-scheme:dark){
+  :root[data-theme=auto] section.alt + section:not(.alt):not(.dark):not(.hero){background:var(--bg)}
+  :root[data-theme=auto] #mengapa .tile b{color:var(--gold-d)}
+}
