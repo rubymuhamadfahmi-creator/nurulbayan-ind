@@ -1,14 +1,6 @@
 /* =====================================================================
    THEME — Nurul Bayan Indonesia  ·  "Modern Islamic Institutional"
-   Dimuat SETELAH css/style.css. Satu-satunya tempat untuk mengubah tampilan:
-   warna, huruf, dan komponen. Daftar isi:
-     0. Token (warna, huruf)      6. Statistik & subnav     11. Footer
-     1. Dasar & tipografi         7. Seksi & judul          12. Tombol bawah, kembali ke atas
-     2. Bilah info atas           8. Kartu & ubin           13. Responsif
-     3. Header & menu             9. Seksi gelap & CTA      14. Mode gelap
-     4. Tombol                   10. Kartu unit, FAQ, harga
-     5. Hero
-   Palet: zamrud #164B35 / #39765A · krem #F8F8F4 · putih · tinta #202923 · emas lembut #C6A66B
+   Dimuat SETELAH css/style.css. Satu-satunya tempat untuk mengubah tampilan.
    ===================================================================== */
 
 /* 0. TOKEN ---------------------------------------------------------- */
@@ -67,7 +59,7 @@ section.alt{background:#fff;border-block:1px solid var(--line)}
 .btn-o{background:var(--surf);border-color:var(--line);color:var(--hd)}
 .btn-o:hover{border-color:var(--green)}
 
-/* 4b. Tombol di dalam hero (menimpa gaya lama hero gelap) */
+/* 4b. Tombol di dalam hero */
 .hero .btn-p,.hero.home .btn-p{background:var(--deep);color:#fff;border-color:var(--deep)}
 .hero .btn-p:hover,.hero.home .btn-p:hover{background:var(--green)}
 .hero .btn-g,.hero.home .btn-g,.hero.sm .btn-g{background:#fff;color:var(--deep);border:1px solid rgba(22,75,53,.35)}
@@ -99,12 +91,9 @@ section.alt{background:#fff;border-block:1px solid var(--line)}
 .crumb,.crumb a{color:var(--mut)}.crumb a:hover{color:var(--deep)}
 .hero .pill{background:#fff;border-color:var(--line);color:var(--deep);margin-bottom:6px}
 .hero.sm h1{margin-top:18px}
-
 .art-hmeta{color:var(--mut)}
 .hero.art-hero h1.art-title{color:var(--deep)}
 :root[data-theme=dark] .art-hmeta{color:var(--mut)}
-
-/* halaman 404: tengah */
 .hero.nf h1{margin-inline:auto;max-width:none}
 .hero h1 .g{color:inherit;-webkit-text-fill-color:currentColor;background:none}
 
@@ -211,38 +200,32 @@ footer h4{font-family:var(--serif);color:var(--gold);font-size:1.02rem;letter-sp
  :root[data-theme=auto] .hero h1,:root[data-theme=auto] .brand,:root[data-theme=auto] .lv b,:root[data-theme=auto] .stat b,:root[data-theme=auto] .card .ar,:root[data-theme=auto] .btn-g,:root[data-theme=auto] .ibtn{color:#e9f0ea}
  :root[data-theme=auto] .menu a,:root[data-theme=auto] .bnav a{color:#d6e2da}
 }
+
 /* =====================================================================
    15. PENYEGARAN VISUAL — ritme, editorial, aksen emas
-   Tempel di akhir theme.css. Tidak mengubah aturan di atas.
    ===================================================================== */
-
-/* Ritme latar bergantian: krem → putih → krem muda → putih → gelap */
 section.alt{background:#fff}
 section.alt + section:not(.alt):not(.dark):not(.hero){background:#F3F1E7}
 section.hero + .stats + .subnav + section:not(.alt):not(.dark){background:var(--bg)}
 
-/* Garis emas pendek di atas judul seksi (tidak untuk hero) */
 main section:not(.hero) > .wrap > h2::before{
   content:"";display:block;width:48px;height:2px;background:var(--gold);
   margin:0 auto 18px;
 }
 main section:not(.hero) > .wrap > .lab{justify-content:center}
 
-/* Hero beranda: aksen garis emas vertikal di kiri teks */
 .hero.home .hx{position:relative;padding-left:28px}
 .hero.home .hx::before{
   content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;
   background:linear-gradient(180deg,var(--gold),rgba(198,166,107,0));
 }
 
-/* Poster hero: bingkai tumpuk emas */
 .hfig{position:relative;z-index:1}
 .hfig::after{
   content:"";position:absolute;inset:14px -14px -14px 14px;
   border:2px solid var(--gold);border-radius:20px;z-index:-1;
 }
 
-/* Statistik: jadikan satu pita bersatu dengan garis emas atas */
 .stats .sg{
   gap:0;border:1px solid var(--line);border-top:3px solid var(--gold);
   border-radius:var(--r);overflow:hidden;background:var(--surf);
@@ -255,7 +238,6 @@ main section:not(.hero) > .wrap > .lab{justify-content:center}
 .stats .stat:last-child{border-right:0}
 .stats .stat b{font-size:clamp(1.8rem,3vw,2.4rem)}
 
-/* Seksi "Mengapa": daftar editorial bernomor, bukan kotak-kotak */
 #mengapa .dg{grid-template-columns:1fr;gap:0;margin-top:36px}
 #mengapa .tile{
   display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:baseline;
@@ -269,7 +251,6 @@ main section:not(.hero) > .wrap > .lab{justify-content:center}
 #mengapa .tile h3{font-size:1.35rem;margin:0 0 6px}
 #mengapa .tile p{margin:0;max-width:60ch;color:var(--mut)}
 
-/* Kartu unit (4 unit): pita warna berbeda per unit + ikon Arab lebih besar */
 .svc.four .card{border-top:4px solid var(--gold)}
 .svc.four .card.c-a{border-top-color:var(--emerald)}
 .svc.four .card.c-d{border-top-color:var(--gold)}
@@ -278,23 +259,20 @@ main section:not(.hero) > .wrap > .lab{justify-content:center}
 .svc.four .card .ar{font-size:2.4rem;opacity:.9;line-height:1.15}
 .svc.four .card h3{font-size:1.3rem}
 
-/* Transisi halus + anchor tidak tertutup header/topbar */
 .tile,.card,.stat,.pc,.bk,.qa{transition:transform .25s,border-color .25s,box-shadow .25s}
 section{scroll-margin-top:calc(var(--nav-h) + var(--top-h) + 16px)}
 @media (max-width:700px){section{scroll-margin-top:calc(var(--nav-h) + 14px)}}
 
-/* Mode gelap: jaga ritme latar & aksen emas tetap terbaca */
 :root[data-theme=dark] section.alt + section:not(.alt):not(.dark):not(.hero){background:var(--bg)}
 :root[data-theme=dark] #mengapa .tile b{color:var(--gold-d)}
 @media (prefers-color-scheme:dark){
   :root[data-theme=auto] section.alt + section:not(.alt):not(.dark):not(.hero){background:var(--bg)}
   :root[data-theme=auto] #mengapa .tile b{color:var(--gold-d)}
 }
-/* =====================================================================
-   16. NAVIGASI BAWAH HP (bnav) + PERBAIKAN MOBILE
-   ===================================================================== */
 
-/* --- Posisi mobile: menu, subnav, art-bar, topbar --- */
+/* =====================================================================
+   16. PERBAIKAN MOBILE — menu, subnav, art-bar, topbar, bnav aktif
+   ===================================================================== */
 @media (max-width:980px){
   .menu{inset:auto 0 auto}
 }
@@ -308,11 +286,9 @@ section{scroll-margin-top:calc(var(--nav-h) + var(--top-h) + 16px)}
   .topbar .tb-r{display:none}
 }
 
-/* --- Navigasi bawah HP: warna & ikon --- */
+/* Navigasi bawah HP: warna & ikon */
 .bnav a{position:relative;color:var(--mut)}
 .bnav a svg{flex:none;width:20px;height:20px}
-
-/* Mode terang: ikon lebih tegas */
 .bnav a{color:#425349}
 .bnav a:hover,.bnav a[aria-current=page]{color:var(--deep);background:#eef2ec}
 .bnav a[aria-current=page]{font-weight:700}
@@ -321,8 +297,6 @@ section{scroll-margin-top:calc(var(--nav-h) + var(--top-h) + 16px)}
   content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
   width:22px;height:2px;border-radius:2px;background:var(--gold)
 }
-
-/* Mode gelap: ikon TERANG, tidak samar */
 :root[data-theme=dark] .bnav a{color:#d6e2da}
 :root[data-theme=dark] .bnav a[aria-current=page]{
   color:#fff;background:rgba(198,166,107,.18)
@@ -338,7 +312,6 @@ section{scroll-margin-top:calc(var(--nav-h) + var(--top-h) + 16px)}
   :root[data-theme=auto] .bnav a[aria-current=page]::after{background:var(--gold)}
 }
 
-/* Item "Chat" (WhatsApp): selalu menonjol, hijau WhatsApp */
 .bnav a.bnav-chat{color:#1a9a55}
 .bnav a.bnav-chat svg{color:#1a9a55}
 .bnav a.bnav-chat:hover{background:#e6f7ee;color:#0f7a3f}
@@ -351,6 +324,7 @@ section{scroll-margin-top:calc(var(--nav-h) + var(--top-h) + 16px)}
   :root[data-theme=auto] .bnav a.bnav-chat svg{color:#4ade80}
   :root[data-theme=auto] .bnav a.bnav-chat:hover{background:rgba(74,222,128,.14)}
 }
+
 /* =====================================================================
    17. IKON .ico DI MODE GELAP — kontras terbaca
    ===================================================================== */
@@ -366,8 +340,6 @@ section{scroll-margin-top:calc(var(--nav-h) + var(--top-h) + 16px)}
     border:1px solid rgba(198,166,107,.35);
   }
 }
-
-/* Ikon lain yang memakai var(--deep) di dalam latar gelap */
 :root[data-theme=dark] .crow .ico,
 :root[data-theme=dark] .card .ar,
 :root[data-theme=dark] .avatar{color:var(--gold)}
@@ -376,6 +348,7 @@ section{scroll-margin-top:calc(var(--nav-h) + var(--top-h) + 16px)}
   :root[data-theme=auto] .card .ar,
   :root[data-theme=auto] .avatar{color:var(--gold)}
 }
+
 /* =====================================================================
    18. NAVIGASI BAWAH HP — cegah ikon terpotong
    ===================================================================== */
@@ -401,14 +374,21 @@ section{scroll-margin-top:calc(var(--nav-h) + var(--top-h) + 16px)}
   font-size:11.5px;
   white-space:nowrap;
 }
-/* garis penanda aktif: jangan menimpa ikon */
 .bnav a[aria-current=page]::after{
   top:2px;
   width:20px;height:2px;
 }
-/* di layar sangat sempit, kecilkan sedikit agar tidak terpotong */
 @media (max-width:360px){
   .bnav a{min-height:52px;padding:5px 2px 4px;gap:3px}
   .bnav a svg{width:20px;height:20px}
   .bnav a span{font-size:11px}
 }
+
+/* =====================================================================
+   19. NAVIGASI BAWAH HP — anti-terpotong (ikon & label) final
+   ===================================================================== */
+.bnav{
+  overflow:visible;
+  padding-top:10px;
+}
+.bnav a{
