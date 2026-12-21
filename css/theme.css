@@ -351,3 +351,64 @@ section{scroll-margin-top:calc(var(--nav-h) + var(--top-h) + 16px)}
   :root[data-theme=auto] .bnav a.bnav-chat svg{color:#4ade80}
   :root[data-theme=auto] .bnav a.bnav-chat:hover{background:rgba(74,222,128,.14)}
 }
+/* =====================================================================
+   17. IKON .ico DI MODE GELAP — kontras terbaca
+   ===================================================================== */
+:root[data-theme=dark] .ico{
+  background:color-mix(in srgb,var(--gold) 18%,var(--surf));
+  color:var(--gold);
+  border:1px solid rgba(198,166,107,.35);
+}
+@media (prefers-color-scheme:dark){
+  :root[data-theme=auto] .ico{
+    background:color-mix(in srgb,var(--gold) 18%,var(--surf));
+    color:var(--gold);
+    border:1px solid rgba(198,166,107,.35);
+  }
+}
+
+/* Ikon lain yang memakai var(--deep) di dalam latar gelap */
+:root[data-theme=dark] .crow .ico,
+:root[data-theme=dark] .card .ar,
+:root[data-theme=dark] .avatar{color:var(--gold)}
+@media (prefers-color-scheme:dark){
+  :root[data-theme=auto] .crow .ico,
+  :root[data-theme=auto] .card .ar,
+  :root[data-theme=auto] .avatar{color:var(--gold)}
+}
+/* =====================================================================
+   18. NAVIGASI BAWAH HP — cegah ikon terpotong
+   ===================================================================== */
+.bnav{padding-top:8px}
+.bnav a{
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;padding:6px 4px 5px;
+  min-height:56px;
+  overflow:visible;
+  line-height:1;
+  text-align:center;
+}
+.bnav a svg{
+  display:block;
+  flex:none;
+  width:22px;height:22px;
+  overflow:visible;
+}
+.bnav a span{
+  display:block;
+  line-height:1.15;
+  font-size:11.5px;
+  white-space:nowrap;
+}
+/* garis penanda aktif: jangan menimpa ikon */
+.bnav a[aria-current=page]::after{
+  top:2px;
+  width:20px;height:2px;
+}
+/* di layar sangat sempit, kecilkan sedikit agar tidak terpotong */
+@media (max-width:360px){
+  .bnav a{min-height:52px;padding:5px 2px 4px;gap:3px}
+  .bnav a svg{width:20px;height:20px}
+  .bnav a span{font-size:11px}
+}
