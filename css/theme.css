@@ -629,3 +629,9 @@ section{scroll-margin-top:calc(var(--nav-h) + 40px)}
   .bnav a span{font-size:10.5px}
   body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px)) !important}
 }
+/* 23. Kartu kurikulum — cegah daftar meluber */
+.dg > .tile{min-width:0;overflow-wrap:anywhere}
+.dg .tile ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.94rem;max-width:100%}
+.dg .tile li{display:block;min-width:0;overflow-wrap:anywhere}
+.dg .tile .chk{grid-template-columns:1fr!important;margin-top:12px!important}
+}
