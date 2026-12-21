@@ -1,6 +1,5 @@
 /* =====================================================================
    ARTIKEL — kolom baca untuk pengunjung. Edit di sini saja.
-   Selama daftar kosong, menu & bagian "Artikel" otomatis DISEMBUNYIKAN.
    ===================================================================== */
 window.NBI_ARTIKEL=[
 
