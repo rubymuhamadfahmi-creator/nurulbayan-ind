@@ -1,6 +1,7 @@
 /* =====================================================================
    UI TAMBAHAN — bilah info atas (tanggal WIB + kontak), navigasi bawah di HP,
    dan tombol kembali ke atas. Tidak mengubah data/konten; aman dihapus.
+   Revisi: menyorot item aktif di navigasi bawah untuk semua halaman unit.
    ===================================================================== */
 (function(){
  var d=document;
@@ -25,17 +26,17 @@
 
  /* 2. Navigasi bawah (HP) */
  var page=d.body.getAttribute('data-page')||'';
- var hasArt=!!d.querySelector('a[href="fawaid"]:not([hidden])');
+ var UNIT_PAGES=['akademi','dauroh','maktabah'];   /* halaman unit -> sorot "Program" */
  var items=[
   ['/','Beranda',svg('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>'),page==='home'],
-  ['/#unit','Program',svg('<path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-3a3 3 0 0 0-3 3"/>'),false],
+  ['/#unit','Program',svg('<path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-3a3 3 0 0 0-3 3"/>'),UNIT_PAGES.indexOf(page)>-1],
   ['wakaf','Wakaf',svg('<path d="M20.8 6.6a5 5 0 0 0-7.1 0L12 8.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 22l8.8-8.3a5 5 0 0 0 0-7.1z"/>'),page==='wakaf'],
   ['https://wa.me/6281902422444','Chat',svg('<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.3A8.4 8.4 0 1 1 21 11.5z"/>'),false]
  ];
  var bn=d.createElement('nav');bn.className='bnav';bn.setAttribute('aria-label','Navigasi cepat');
  bn.innerHTML=items.map(function(i){
   var ext=/^https?:/.test(i[0]);
-  return '<a href="'+i[0]+'"'+(i[3]?' aria-current="page"':'')+(ext?' target="_blank" rel="noopener"':'')+'>'+i[2]+'<span>'+i[1]+'</span></a>';
+  return '<a href="'+i[0]+'"'+(i[3]?' aria-current="page"':'')+(ext?' target="_blank" rel="noopener" title="Chat WhatsApp"':'')+'>'+i[2]+'<span>'+i[1]+'</span></a>';
  }).join('');
  d.body.appendChild(bn);
 
