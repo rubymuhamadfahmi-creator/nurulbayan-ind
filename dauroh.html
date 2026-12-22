@@ -77,13 +77,12 @@
 
 <section id="dokumentasi"><div class="wrap"><p class="lab">Dokumentasi</p><h2 class="reveal">Seperti apa dauroh berlangsung</h2><p class="sub reveal">Cuplikan dokumentasi dauroh Metode Nurul Bayan.</p><div class="vmain reveal"><button type="button" class="vframe has-poster" data-video data-mp4="video/dokumentasi-dauroh.mp4" data-title="Dokumentasi Dauroh" style="background-image:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.45)),url('img/poster-dokumentasi-dauroh.jpg')"><span class="vplay"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vcap"><small>Dauroh</small>Dokumentasi Dauroh</span></button></div></div></section>
 
-<!-- FORM PENGAJUAN PENGAADAAN DAUROH -->
 <section id="daftar" class="alt"><div class="wrap"><p class="lab">Pendaftaran pengadaan</p><h2 class="reveal">Ajukan pengadaan Dauroh</h2>
-<p class="sub reveal">Isi formulir di bawah, lalu tekan kirim — pesan WhatsApp otomatis terisi untuk admin Dauroh. Admin akan mengonfirmasi jadwal dan paket bersama Anda.</p>
-<form class="form-wa" id="form-dauroh" style="max-width:680px;margin:32px auto 0;text-align:left">
+<p class="sub reveal">Isi formulir, lalu tekan kirim — pesan WhatsApp otomatis terisi untuk admin Dauroh.</p>
+<form class="form-wa" data-wa="6287817012026" data-title="Pengajuan pengadaan Dauroh Metode Nurul Bayan" novalidate>
 <div class="form-row">
 <label>Nama Lembaga <input name="lembaga" type="text" required placeholder="Contoh: Pesantren Nurul Huda"></label>
-<label>Nama Penanggung Jawab <input name="pj" type="text" required placeholder="Nama lengkap"></label>
+<label>Penanggung Jawab <input name="pj" type="text" required placeholder="Nama lengkap"></label>
 </div>
 <div class="form-row">
 <label>No. HP / WhatsApp <input name="hp" type="tel" required placeholder="08xx xxxx xxxx"></label>
@@ -91,7 +90,7 @@
 </div>
 <div class="form-row">
 <label>Paket <select name="paket"><option>A — 3 hari</option><option>B — 4 hari</option><option>C — 4 hari</option><option selected>D — 7 hari</option></select></label>
-<label>Perkiraan Jumlah Peserta <input name="peserta" type="number" min="1" placeholder="Minimal 50"></label>
+<label>Perkiraan Peserta <input name="peserta" type="number" min="1" placeholder="Minimal 50"></label>
 </div>
 <div class="form-row">
 <label>Tanggal &amp; Bulan <input name="tanggal" type="text" placeholder="Contoh: 20 Syawal / Mei"></label>
@@ -99,7 +98,7 @@
 </div>
 <label>Catatan <textarea name="catatan" rows="3" placeholder="Kebutuhan khusus, fasilitas, dll."></textarea></label>
 <button class="btn btn-p" type="submit">Kirim Pengajuan via WhatsApp</button>
-<p class="note" style="margin-top:10px;color:var(--mut);font-size:.85rem">Data Anda hanya dipakai untuk konfirmasi pengadaan Dauroh.</p>
+<p class="note" style="color:var(--mut);font-size:.85rem">Data Anda hanya dipakai untuk konfirmasi pengadaan Dauroh.</p>
 </form>
 
 <div class="tile reveal" style="margin-top:28px;max-width:560px"><small style="font:600 .75rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green)">Transfer melalui Bank Syariah Indonesia (BSI)</small><h3 style="font:800 1.35rem var(--mono);letter-spacing:.08em;margin:8px 0">3410033885</h3><p>a.n. Yayasan Nurul Bayan Indonesia. Setelah pengajuan diterima, panitia mengonfirmasi tanggal kepada Syekh untuk disesuaikan dengan jadwal beliau di Mesir.</p></div>
@@ -116,5 +115,6 @@
 <script src="js/artikel.js?v=20261221c"></script>
 <script src="js/artikel-render.js?v=20261221c"></script>
 <script src="js/ui-extras.js?v=20261221c" defer></script>
+<script src="js/form-wa.js?v=20261221c" defer></script>
 </body>
 </html>
