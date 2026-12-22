@@ -1,7 +1,8 @@
 /* =====================================================================
    THEME — Nurul Bayan Indonesia
-   Gaya: "Institutional Clean" (adaptasi Minhajul Haq) + identitas zamrud–emas.
-   Dimuat SETELAH css/style.css. Satu-satunya tempat mengubah tampilan.
+   Gaya: "Institutional Clean" + identitas zamrud–emas.
+   Tipografi: satu skala konsisten (body 16px, judul tegas, angka sejajar).
+   Dimuat SETELAH css/style.css.
    ===================================================================== */
 
 /* 0. TOKEN ---------------------------------------------------------- */
@@ -15,19 +16,31 @@
   --sans:"Plus Jakarta Sans",system-ui,sans-serif;
   --mono:"Plus Jakarta Sans",system-ui,sans-serif;
   --nav-h:68px;--top-h:0px;
+  /* skala tipografi */
+  --fs-body:16px;
+  --fs-sm:14px;
+  --fs-xs:12.5px;
+  --fs-h3:1.125rem;
+  --fs-h2:clamp(1.6rem,2.8vw,2.2rem);
+  --fs-h1:clamp(1.9rem,4vw,3rem);
+  --fs-num:clamp(1.6rem,3vw,2.2rem);
+  --fs-idx:1.05rem;
 }
 
 /* 1. DASAR & TIPOGRAFI --------------------------------------------- */
-body{font-size:16.5px;line-height:1.7;background:var(--bg);color:var(--ink)}
+body{font-size:var(--fs-body);line-height:1.7;background:var(--bg);color:var(--ink)}
 h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em}
-h2{color:var(--hd);line-height:1.18;font-size:clamp(1.8rem,3.4vw,2.8rem);max-width:26ch}
-.tile h3,.card h3,.pc h3,.step h3,.person h3,.yr h3,.bk h3,.cta-card h3,.calc h3{font-family:var(--sans);font-weight:800;letter-spacing:-.01em}
-.sub{font-size:1.06rem;color:var(--mut)}
+h2{color:var(--hd);line-height:1.2;font-size:var(--fs-h2);max-width:26ch}
+.tile h3,.card h3,.pc h3,.step h3,.person h3,.yr h3,.bk h3,.cta-card h3,.calc h3{font-family:var(--sans);font-weight:800;letter-spacing:-.01em;font-size:var(--fs-h3);line-height:1.3}
+.sub{font-size:1rem;color:var(--mut);line-height:1.65}
+p{line-height:1.7}
 section{padding:clamp(60px,8vw,100px) 0;scroll-margin-top:calc(var(--nav-h) + 40px)}
 section.alt{background:#fff;border-block:1px solid var(--line)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.lab{font:800 12.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d)}
+.lab{font:800 var(--fs-xs) var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d)}
 .lab::before{width:30px;height:2px;background:var(--gold)}
+small,.note,.art-meta,.crow small,.card .price-tag{font-size:var(--fs-xs)}
+strong{font-weight:700}
 
 /* 2. BILAH INFO ATAS (disembunyikan — diganti header pil) ---------- */
 .topbar{display:none}
@@ -37,27 +50,27 @@ section.alt{background:#fff;border-block:1px solid var(--line)}
   top:14px;left:16px;right:16px;width:auto;max-width:1180px;margin-inline:auto;
   background:rgba(255,255,255,.86);
   -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
-  border:1px solid rgba(255,255,255,.7);
-  border-radius:999px;
+  border:1px solid rgba(255,255,255,.7);border-radius:999px;
   box-shadow:0 12px 34px -18px rgba(0,0,0,.45);
   transition:top .25s,box-shadow .25s,background .25s;
 }
 .nav.scrolled{top:8px;background:rgba(255,255,255,.94);box-shadow:0 14px 30px -18px rgba(0,0,0,.5)}
 .nav .wrap{height:var(--nav-h);padding-inline:22px}
-.brand{color:var(--deep);font-family:var(--sans);font-weight:800;font-size:1.05rem}
-.brand small{font-family:var(--sans);color:var(--accent);letter-spacing:.14em;text-transform:uppercase;font-size:10px;font-weight:800}
+.brand{color:var(--deep);font-family:var(--sans);font-weight:800;font-size:1rem}
+.brand small{font-family:var(--sans);color:var(--accent);letter-spacing:.14em;text-transform:uppercase;font-size:.625rem;font-weight:800}
 .brand i{border-radius:10px}
 .menu{display:flex;align-items:center;gap:2px;flex-wrap:nowrap}
-.menu a{color:#2b332e;font-weight:700;font-size:14.5px;border-radius:999px;padding:9px 14px;position:relative;white-space:nowrap}
+.menu a{color:#2b332e;font-weight:700;font-size:.9rem;border-radius:999px;padding:9px 13px;position:relative;white-space:nowrap}
 .menu a:hover,.menu a.on{color:var(--deep);background:rgba(22,75,53,.07)}
 .menu a::after{display:none}
 .menu a[data-art]{display:inline-flex}
 .menu a[hidden]{display:none!important}
 .ibtn{background:#fff;color:var(--deep);border:1px solid var(--line);border-radius:999px;width:40px;height:40px}
 .ibtn:hover{background:#f1f1ea}
-.nav .cta{background:var(--accent);color:#fff;border-radius:999px;padding:11px 20px;box-shadow:0 10px 22px -12px rgba(184,74,43,.9)}
+.nav .cta{background:var(--accent);color:#fff;border-radius:999px;padding:10px 18px;font-size:.9rem;box-shadow:0 10px 22px -12px rgba(184,74,43,.9)}
 .nav .cta:hover{background:#9c3d22}
 .subnav{top:calc(var(--nav-h) + 18px)}
+.subnav a{font-size:.85rem}
 .subnav a.on,.ptabs button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
 
 /* Submenu "Tentang" */
@@ -68,23 +81,14 @@ section.alt{background:#fff;border-block:1px solid var(--line)}
   transform:rotate(45deg) translateY(-2px);transition:transform .2s;opacity:.7;
 }
 .menu-item.has-sub.open>.sub-toggle::after{transform:rotate(-135deg) translateY(-1px)}
-.submenu{
-  position:absolute;top:calc(100% + 10px);left:0;min-width:240px;
-  background:#fff;color:var(--ink);border:1px solid var(--line);
-  border-radius:18px;box-shadow:0 24px 48px -22px rgba(0,0,0,.45);
-  padding:10px;display:grid;gap:2px;z-index:130;
-  opacity:0;visibility:hidden;transform:translateY(-6px);
-  transition:opacity .2s,transform .2s,visibility .2s;
-}
-.menu-item.has-sub:hover>.submenu,
-.menu-item.has-sub:focus-within>.submenu,
-.menu-item.has-sub.open>.submenu{opacity:1;visibility:visible;transform:none}
-.submenu a{display:block;padding:10px 14px;border-radius:12px;font-size:14.5px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.submenu{position:absolute;top:calc(100% + 10px);left:0;min-width:240px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 48px -22px rgba(0,0,0,.45);padding:10px;display:grid;gap:2px;z-index:130;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
+.menu-item.has-sub:hover>.submenu,.menu-item.has-sub:focus-within>.submenu,.menu-item.has-sub.open>.submenu{opacity:1;visibility:visible;transform:none}
+.submenu a{display:block;padding:10px 14px;border-radius:12px;font-size:.9rem;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
 .submenu a:hover{background:color-mix(in srgb,var(--green) 10%,#fff);color:var(--deep)}
 .submenu a::after{display:none}
 
 /* 4. TOMBOL --------------------------------------------------------- */
-.btn{border-radius:999px;font-weight:800;padding:13px 24px}
+.btn{border-radius:999px;font-weight:800;font-size:.9rem;padding:12px 22px}
 .btn:hover{transform:translateY(-1px)}
 .btn-p,.hero .btn-p,.hero.home .btn-p{background:var(--deep);color:#fff;border-color:var(--deep);box-shadow:0 10px 22px -12px rgba(22,75,53,.9)}
 .btn-p:hover,.hero .btn-p:hover,.hero.home .btn-p:hover{background:var(--green)}
@@ -97,35 +101,31 @@ section.alt{background:#fff;border-block:1px solid var(--line)}
 
 /* 5. HERO GELAP BER-FOTO ------------------------------------------- */
 .hero,.hero.home{background:#0b2418 center/cover no-repeat;color:#fff;position:relative;isolation:isolate}
-.hero::before,.hero.home::before{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(8,28,18,.72),rgba(8,28,18,.86)),
-             radial-gradient(60% 60% at 90% 10%,rgba(184,74,43,.35),transparent 60%);
-}
+.hero::before,.hero.home::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,28,18,.72),rgba(8,28,18,.86)),radial-gradient(60% 60% at 90% 10%,rgba(184,74,43,.35),transparent 60%)}
 .hero::after{display:none}
 .hero.home{padding:150px 0 130px}.hero.sm{padding:130px 0 96px}
-.hero h1,.hero.home h1{font-family:var(--sans);font-weight:800;letter-spacing:-.025em;line-height:1.08;font-size:clamp(2.1rem,4.6vw,3.6rem);max-width:16em;margin:0 0 20px;color:#fff}
-.hero .lead,.hero.home .lead{font-size:1.1rem;color:rgba(255,255,255,.82);max-width:54ch}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font:800 12.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:8px 16px;border-radius:999px;background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.22);margin-bottom:20px}
+.hero h1,.hero.home h1{font-family:var(--sans);font-weight:800;letter-spacing:-.025em;line-height:1.1;font-size:var(--fs-h1);max-width:16em;margin:0 0 18px;color:#fff}
+.hero .lead,.hero.home .lead{font-size:1rem;color:rgba(255,255,255,.82);max-width:54ch;line-height:1.65}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font:800 var(--fs-xs) var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.22);margin-bottom:18px}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
 .hm{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
 .hfig{margin:0;padding:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:22px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .hfig img{display:block;width:100%;height:auto;border-radius:14px}
 .hfig::after{display:none}
-.hfig figcaption{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px 4px;text-align:center;font:500 13px var(--sans);color:rgba(255,255,255,.8)}
-.hfig .ha{font:700 1.7rem/1.3 Amiri,serif;color:var(--gold)}
-.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:0;font:700 13.5px var(--sans);color:#fff}
+.hfig figcaption{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px 4px;text-align:center;font:500 .8rem var(--sans);color:rgba(255,255,255,.8)}
+.hfig .ha{font:700 1.5rem/1.3 Amiri,serif;color:var(--gold)}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:24px 0 0;padding:0;font:700 .85rem var(--sans);color:#fff}
 .trust li{display:flex;align-items:center;gap:9px}
 .trust li::before{content:"";width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
-.lv{margin-top:52px;border-top:1px solid rgba(255,255,255,.2);padding-top:26px}
+.lv{margin-top:48px;border-top:1px solid rgba(255,255,255,.2);padding-top:24px}
 .lv li{border-left-color:rgba(255,255,255,.2)}
-.lv span{color:var(--gold);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:12px}
-.lv b{font-family:var(--sans);font-weight:800;font-size:1.14rem;color:#fff}
-.lv small{color:rgba(255,255,255,.72)}
-.crumb,.crumb a{color:rgba(255,255,255,.78)}.crumb a:hover{color:#fff}
-.hero .pill{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff;margin-bottom:6px}
-.hero.sm h1{margin-top:16px}
-.art-hmeta{color:rgba(255,255,255,.8)}
+.lv span{color:var(--gold);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
+.lv b{font-family:var(--sans);font-weight:800;font-size:1rem;color:#fff}
+.lv small{color:rgba(255,255,255,.72);font-size:.8rem}
+.crumb,.crumb a{color:rgba(255,255,255,.78);font-size:.8rem}.crumb a:hover{color:#fff}
+.hero .pill{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff;margin-bottom:6px;font-size:.78rem}
+.hero.sm h1{margin-top:14px}
+.art-hmeta{color:rgba(255,255,255,.8);font-size:.8rem}
 .hero.art-hero h1.art-title{color:#fff}
 .hero.nf h1{margin-inline:auto;max-width:none}
 .hero h1 .g{color:var(--gold);-webkit-text-fill-color:currentColor;background:none}
@@ -135,36 +135,36 @@ section.alt{background:#fff;border-block:1px solid var(--line)}
 /* 6. STATISTIK: KARTU PUTIH BESAR --------------------------------- */
 .stats{margin-top:-56px;position:relative;z-index:5}
 .stats .sg{gap:16px;border:0;border-radius:0;overflow:visible;background:transparent;box-shadow:none}
-.stats .stat{
-  background:var(--surf);border:1px solid var(--line);border-radius:20px;
-  border-top:0;border-right:0;padding:26px 22px;text-align:center;
-  box-shadow:0 24px 44px -28px rgba(0,0,0,.35);position:relative;overflow:hidden;
-  transition:transform .25s,border-color .25s,box-shadow .25s;
-}
+.stats .stat{background:var(--surf);border:1px solid var(--line);border-radius:20px;border-top:0;border-right:0;padding:24px 20px;text-align:center;box-shadow:0 24px 44px -28px rgba(0,0,0,.35);position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
 .stats .stat:last-child{border-right:1px solid var(--line)}
 .stats .stat::after{content:"";position:absolute;right:-18px;bottom:-18px;width:96px;height:96px;border:2px solid rgba(22,75,53,.08);border-radius:22px;transform:rotate(12deg)}
-.stats .stat b{display:block;font-family:var(--sans);font-weight:800;color:var(--accent);font-size:clamp(1.9rem,3.4vw,2.6rem);letter-spacing:-.03em}
-.stats .stat span{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+.stats .stat b{display:block;font-family:var(--sans);font-weight:800;color:var(--accent);font-size:var(--fs-num);letter-spacing:-.03em;line-height:1.05}
+.stats .stat span{font-size:.72rem;color:var(--mut);font-weight:600;letter-spacing:.03em;text-transform:uppercase;line-height:1.45}
 
 /* 7. SEKSI & JUDUL -------------------------------------------------- */
 main section:not(.hero)>.wrap>.lab{justify-content:center}
 main section:not(.hero)>.wrap>h2,main section:not(.hero)>.wrap>.sub{margin-left:auto;margin-right:auto;text-align:center}
 main section:not(.hero)>.wrap>.sub{max-width:64ch}
-main section:not(.hero)>.wrap>h2::before{content:"";display:block;width:48px;height:3px;background:var(--gold);margin:0 auto 18px;border-radius:3px}
+main section:not(.hero)>.wrap>h2::before{content:"";display:block;width:48px;height:3px;background:var(--gold);margin:0 auto 16px;border-radius:3px}
 .faq{margin-inline:auto}
 section.alt + section:not(.alt):not(.dark):not(.hero){background:#F3F1E7}
 
 /* 8. KARTU & UBIN --------------------------------------------------- */
 .tile,.stat,.qa,.crow,.tm,.mt,.bk,.pc,.yr,.person,.calc,.rek,.mission li,.tl>div,.chk li{border-radius:var(--r)}
-.tile{box-shadow:0 1px 2px rgba(22,75,53,.05);padding:28px;border:1px solid var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
+.tile{box-shadow:0 1px 2px rgba(22,75,53,.05);padding:24px;border:1px solid var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
 .tile:hover{transform:translateY(-3px);border-color:rgba(198,166,107,.9);box-shadow:0 18px 36px -24px var(--glow)}
-.chip{font:700 12.5px var(--sans);border-radius:999px}
+.tile p,.card p,.pc p,.step p,.yr p,.person p{font-size:.95rem;line-height:1.65}
+.chip{font:700 .75rem var(--sans);border-radius:999px}
 .ico{border-radius:14px;background:color-mix(in srgb,var(--gold) 20%,var(--surf));color:var(--deep)}
-.dg .tile b{font-family:var(--sans);font-weight:800;color:var(--gold-d)}
+.dg .tile b{font-family:var(--sans);font-weight:800;font-size:var(--fs-idx);color:var(--gold-d)}
 .dg .tile small,.card .price-tag,.price,.pc-total,.yr .y,.tl b{color:var(--gold-d)}
+.dg .tile small{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.yr .y{font-size:2rem;font-weight:800;line-height:1}
 .yr .y small{color:var(--green)}
-.disc{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
-.mission li::before{background:var(--deep);border-radius:8px;font-family:var(--sans);font-weight:800}
+.price{font-size:1.35rem;font-weight:800;letter-spacing:-.02em}
+.pc-total{font-size:1.35rem;font-weight:800}
+.disc{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-size:.75rem}
+.mission li::before{background:var(--deep);border-radius:8px;font-family:var(--sans);font-weight:800;font-size:.78rem}
 .quote{border-left-color:var(--gold)}
 .tm blockquote::before{color:var(--gold)}
 
@@ -173,8 +173,8 @@ section.alt + section:not(.alt):not(.dark):not(.hero){background:#F3F1E7}
 .dark::before{background:radial-gradient(45% 50% at 92% 0%,rgba(198,166,107,.2),transparent 65%),radial-gradient(40% 45% at 0% 100%,rgba(184,74,43,.35),transparent 65%)}
 .dark .lab{color:var(--gold)!important}
 .step{border-color:rgba(198,166,107,.3);border-radius:var(--r)}
-.step::before{font:800 1.5rem/1 var(--sans);color:var(--gold);letter-spacing:0}
-.step em{color:#cfe3d6;font-family:var(--sans);font-style:italic}
+.step::before{font:800 1.25rem/1 var(--sans);color:var(--gold);letter-spacing:0}
+.step em{color:#cfe3d6;font-family:var(--sans);font-style:italic;font-size:.8rem}
 .t1,.person.feat,.trainer,.card.cta-c{background:linear-gradient(150deg,#1d5a40,var(--deep) 72%)}
 .cta-card,.pbox,.calc .tot{background:linear-gradient(150deg,#1d5a40,#0f3826 80%)}
 .cta-card{border-radius:22px}
@@ -182,33 +182,35 @@ section.alt + section:not(.alt):not(.dark):not(.hero){background:#F3F1E7}
 .t1 .chip,.tinfo .chip{background:rgba(198,166,107,.14);border-color:rgba(198,166,107,.4);color:#f1e3c3}
 .trainer{border-radius:22px}
 .tav{border-radius:22px;border:3px solid var(--gold);background:#efe9dc}
-.ptotal{background:var(--deep)}
+.ptotal{background:var(--deep);font-size:.95rem}
 
 /* 10. KARTU UNIT, FAQ, HARGA --------------------------------------- */
 .card{border-radius:20px;background:var(--surf);border:1px solid var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
 .card::before,.pc::before{background:linear-gradient(90deg,var(--gold),var(--green))}
 .card .ar{color:var(--deep)}
 .c-a,.c-d,.c-w,.c-m{--c1:var(--deep);--c2:var(--green)}
-.st{border-radius:999px;color:var(--gold-d);background:color-mix(in srgb,var(--gold) 20%,transparent)}
+.st{border-radius:999px;color:var(--gold-d);background:color-mix(in srgb,var(--gold) 20%,transparent);font-size:.72rem}
 .card li::before{background:var(--gold);border-radius:1px;transform:rotate(45deg)}
 .qa{box-shadow:0 1px 2px rgba(22,75,53,.05)}
-.qa summary{font-family:var(--sans);font-weight:800}
+.qa summary{font-family:var(--sans);font-weight:800;font-size:.95rem}
+.qa p{font-size:.93rem}
 .qa summary::after{color:var(--accent);font-family:var(--sans)}
-.rek h3{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.rek h3{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.35rem}
+.kv .kvr{font-size:.9rem}
+.rek p,.kv b{font-size:.9rem}
 
-/* Kartu unit 4: pita warna per unit */
 .svc.four .card{border-top:4px solid var(--gold)}
 .svc.four .card.c-a{border-top-color:var(--emerald)}
 .svc.four .card.c-d{border-top-color:var(--gold)}
 .svc.four .card.c-m{border-top-color:var(--green)}
 .svc.four .card.c-w{border-top-color:var(--accent)}
-.svc.four .card .ar{font-size:2.4rem;opacity:.9;line-height:1.15}
-.svc.four .card h3{font-size:1.3rem}
+.svc.four .card .ar{font-size:2rem;opacity:.9;line-height:1.15}
+.svc.four .card h3{font-size:1.15rem}
 
 /* 11. FOOTER -------------------------------------------------------- */
-footer{background:#0e3324;border-top:0;color:#bcd2c3;padding-top:60px}
+footer{background:#0e3324;border-top:0;color:#bcd2c3;padding-top:56px;font-size:.88rem}
 footer .brand{color:#fff}footer .brand small{color:var(--gold)}
-footer h4{font-family:var(--sans);font-weight:800;color:var(--gold);font-size:.98rem;letter-spacing:.02em}
+footer h4{font-family:var(--sans);font-weight:800;color:var(--gold);font-size:.9rem;letter-spacing:.02em}
 .soc:hover{background:var(--gold);border-color:var(--gold);color:#241c08}.csoc .soc:hover{color:#241c08}
 
 /* 12. NAVIGASI BAWAH (HP) MENGAMBANG, KEMBALI KE ATAS ------------- */
@@ -220,25 +222,15 @@ footer h4{font-family:var(--sans);font-weight:800;color:var(--gold);font-size:.9
 /* 13. RESPONSIF (desktop kecil / tablet) --------------------------- */
 @media (max-width:980px){
   .hm{grid-template-columns:1fr;gap:32px}.hfig{max-width:560px}
-  .menu{
-    position:fixed;z-index:110;
-    left:16px;right:16px;top:calc(var(--nav-h) + 22px);
-    margin:0;flex-direction:column;align-items:stretch;gap:4px;
-    padding:12px;background:#fff;
-    -webkit-backdrop-filter:none;backdrop-filter:none;
-    border:1px solid var(--line);border-radius:20px;
-    box-shadow:0 28px 60px -24px rgba(0,0,0,.55);
-    transform:translateY(-140%);transition:transform .3s;
-    max-height:calc(100vh - 130px);overflow-y:auto;-webkit-overflow-scrolling:touch;
-  }
+  .menu{position:fixed;z-index:110;left:16px;right:16px;top:calc(var(--nav-h) + 22px);margin:0;flex-direction:column;align-items:stretch;gap:4px;padding:12px;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line);border-radius:20px;box-shadow:0 28px 60px -24px rgba(0,0,0,.55);transform:translateY(-140%);transition:transform .3s;max-height:calc(100vh - 130px);overflow-y:auto;-webkit-overflow-scrolling:touch}
   .menu.open{transform:none}
-  .menu a{color:#2b332e;padding:13px 14px;font-size:16px;font-weight:700;border-radius:12px}
+  .menu a{color:#2b332e;padding:12px 14px;font-size:.98rem;font-weight:700;border-radius:12px}
   .menu a:hover,.menu a.on{background:#eef2ec;color:var(--deep)}
   .menu-item.has-sub{display:block}
   .menu-item.has-sub>.sub-toggle{display:flex;align-items:center;justify-content:space-between;width:100%}
   .submenu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;border-left:2px solid var(--gold);border-radius:0;padding:4px 0 4px 12px;margin:2px 0 6px 14px;min-width:0;display:none;background:transparent}
   .menu-item.has-sub.open>.submenu{display:grid}
-  .submenu a{padding:10px 12px;font-size:15px}
+  .submenu a{padding:9px 12px;font-size:.92rem}
   .stats{margin-top:-48px}
   .subnav{top:calc(var(--nav-h) + 26px)}
 }
@@ -263,22 +255,18 @@ footer h4{font-family:var(--sans);font-weight:800;color:var(--gold);font-size:.9
  :root[data-theme=auto] #mengapa .tile > b{color:var(--gold-d)}
 }
 
-/* 15. SEKSI "MENGAPA" — daftar editorial bernomor (semua kartu 01–06) */
+/* 15. SEKSI "MENGAPA" — daftar editorial bernomor ------------------ */
 #mengapa .dg{grid-template-columns:1fr;gap:0;margin-top:36px}
-#mengapa .tile{
-  display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px;row-gap:4px;align-items:start;
-  background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;
-  padding:24px 0;box-shadow:none;transform:none;
-}
+#mengapa .tile{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;row-gap:3px;align-items:start;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0;box-shadow:none;transform:none}
 #mengapa .tile:hover{transform:none;border-color:var(--line);box-shadow:none}
 #mengapa .tile > *{min-width:0;max-width:100%}
-#mengapa .tile > b{grid-column:1;grid-row:1 / span 2;font:700 1.05rem/1.1 var(--sans);color:var(--gold);margin:0;letter-spacing:.04em;min-width:2.1ch}
-#mengapa .tile > h3{grid-column:2;grid-row:1;font-family:var(--sans);font-weight:800;font-size:1.3rem;line-height:1.25;margin:0 0 2px;color:var(--hd);white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}
-#mengapa .tile > p{grid-column:2;grid-row:2;margin:0;max-width:62ch;color:var(--mut);white-space:normal;overflow-wrap:anywhere}
+#mengapa .tile > b{grid-column:1;grid-row:1 / span 2;font:700 var(--fs-idx)/1.1 var(--sans);color:var(--gold);margin:0;letter-spacing:.02em;min-width:2.1ch}
+#mengapa .tile > h3{grid-column:2;grid-row:1;font-family:var(--sans);font-weight:800;font-size:1.125rem;line-height:1.3;margin:0 0 2px;color:var(--hd);white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}
+#mengapa .tile > p{grid-column:2;grid-row:2;margin:0;max-width:62ch;color:var(--mut);font-size:.93rem;line-height:1.65;white-space:normal;overflow-wrap:anywhere}
 
 /* 16. KARTU KURIKULUM — daftar tidak meluber ----------------------- */
 .dg > .tile{min-width:0;overflow-wrap:anywhere}
-.dg .tile ul.kur{margin:12px 0 0;padding:0;list-style:none;display:block;font-size:.93rem;line-height:1.6;color:var(--mut);max-width:100%}
+.dg .tile ul.kur{margin:12px 0 0;padding:0;list-style:none;display:block;font-size:.9rem;line-height:1.6;color:var(--mut);max-width:100%}
 .dg .tile ul.kur li{position:relative;display:block;padding:8px 10px 8px 28px;margin:0 0 6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);white-space:normal;overflow-wrap:anywhere;word-break:break-word}
 .dg .tile ul.kur li::before{content:"✓";position:absolute;left:10px;top:8px;color:var(--green);font-weight:800}
 .dg .tile ul.kur li:last-child{margin-bottom:0}
@@ -299,33 +287,18 @@ footer h4{font-family:var(--sans);font-weight:800;color:var(--gold);font-size:.9
 /* 18. NAVIGASI BAWAH HP: MENGAMBANG + TIDAK TERPOTONG -------------- */
 @media (max-width:700px){
   body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
-  .bnav{
-    position:fixed!important;left:12px!important;right:12px!important;
-    bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;
-    width:auto!important;display:grid!important;grid-template-columns:repeat(4,1fr);gap:4px;
-    padding:8px 8px!important;
-    background:rgba(255,255,255,.92)!important;
-    -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
-    border:1px solid var(--line)!important;border-radius:24px!important;
-    box-shadow:0 18px 40px -14px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.12)!important;
-    z-index:90!important;overflow:visible;padding-top:10px!important;
-  }
-  .bnav a{
-    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
-    gap:5px;padding:6px 4px!important;min-height:56px;height:auto;overflow:visible;
-    line-height:1;text-align:center;border-radius:16px!important;
-    color:#425349;text-decoration:none;font:800 11.5px var(--sans);
-  }
+  .bnav{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;width:auto!important;display:grid!important;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 8px!important;padding-top:10px!important;background:rgba(255,255,255,.92)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid var(--line)!important;border-radius:24px!important;box-shadow:0 18px 40px -14px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.12)!important;z-index:90!important;overflow:visible}
+  .bnav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:6px 4px!important;min-height:56px;height:auto;overflow:visible;line-height:1;text-align:center;border-radius:16px!important;color:#425349;text-decoration:none;font:800 .72rem var(--sans)}
   .bnav a svg{display:block;flex:none;width:22px;height:22px;margin-top:2px;overflow:visible;stroke-width:1.9}
-  .bnav a span{display:block;line-height:1.2;font-size:11.5px;white-space:nowrap}
+  .bnav a span{display:block;line-height:1.2;font-size:.72rem;white-space:nowrap}
   .bnav a:hover,.bnav a[aria-current=page]{color:var(--deep);background:#eef2ec}
   .bnav a[aria-current=page] svg{color:var(--deep)}
   .bnav a[aria-current=page]::after{content:"";position:absolute;top:2px;left:50%;transform:translateX(-50%);width:20px;height:2px;border-radius:2px;background:var(--gold)}
   .wafab{display:none}
   .totop{right:16px!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
-  #mengapa .tile{grid-template-columns:1fr;row-gap:6px;padding:20px 0}
-  #mengapa .tile > b{grid-column:1;grid-row:auto;font-size:1rem;margin-bottom:2px}
-  #mengapa .tile > h3{grid-column:1;grid-row:auto;font-size:1.18rem;margin:0}
+  #mengapa .tile{grid-template-columns:1fr;row-gap:5px;padding:18px 0}
+  #mengapa .tile > b{grid-column:1;grid-row:auto;font-size:1rem;margin-bottom:1px}
+  #mengapa .tile > h3{grid-column:1;grid-row:auto;font-size:1.05rem;margin:0}
   #mengapa .tile > p{grid-column:1;grid-row:auto;max-width:none}
   .menu,.nav.scrolled .menu{left:10px!important;right:10px!important;top:80px!important}
 }
@@ -333,7 +306,7 @@ footer h4{font-family:var(--sans);font-weight:800;color:var(--gold);font-size:.9
   .bnav{left:8px!important;right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;border-radius:20px!important}
   .bnav a{min-height:48px;padding:5px 2px!important;gap:4px}
   .bnav a svg{width:19px;height:19px}
-  .bnav a span{font-size:10.5px}
+  .bnav a span{font-size:.68rem}
   body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
   .menu,.nav.scrolled .menu{top:76px!important;left:8px!important;right:8px!important}
 }
