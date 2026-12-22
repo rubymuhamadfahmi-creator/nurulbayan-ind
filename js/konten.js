@@ -30,6 +30,7 @@ window.NBI_KONTEN={
     nomor:"3410033885",
     atasNama:"Yayasan Nurul Bayan Indonesia"
   },
-  laporan:""
+  laporan:"https://drive.google.com/..." // atau kosongkan jika belum ada
+}
  }
 };
