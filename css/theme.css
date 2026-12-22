@@ -354,3 +354,46 @@ footer h4{font-family:var(--sans);font-weight:800;color:var(--gold);font-size:.9
   :root[data-theme=auto] .menu,
   :root[data-theme=auto] .nav.scrolled .menu{background:#15251c!important;border-color:var(--line)!important}
 }
+/* =====================================================================
+   21. FORM PENGAJUAN (Dauroh & Wakaf) — rapi, tidak default browser
+   ===================================================================== */
+.form-wa{
+  display:grid;gap:16px;
+  background:var(--surf);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(20px,4vw,32px);box-shadow:0 24px 48px -28px var(--glow);
+  text-align:left;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-wa label{
+  display:grid;gap:6px;
+  font:700 .82rem var(--sans);letter-spacing:.02em;color:var(--ink);
+}
+.form-wa input,
+.form-wa select,
+.form-wa textarea{
+  width:100%;min-width:0;
+  font:500 .95rem/1.4 var(--sans);
+  padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  transition:border-color .2s,box-shadow .2s;
+}
+.form-wa input:focus,
+.form-wa select:focus,
+.form-wa textarea:focus{
+  outline:none;border-color:var(--green);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 18%,transparent);
+}
+.form-wa textarea{resize:vertical;min-height:88px}
+.form-wa .btn{justify-self:start;margin-top:4px}
+.form-wa .note{margin:0}
+
+@media (max-width:640px){
+  .form-row{grid-template-columns:1fr}
+  .form-wa .btn{justify-self:stretch;justify-content:center}
+}
+
+/* Mode gelap */
+:root[data-theme=dark] .form-wa{background:var(--surf);border-color:var(--line)}
+@media (prefers-color-scheme:dark){
+  :root[data-theme=auto] .form-wa{background:var(--surf);border-color:var(--line)}
+}
