@@ -397,3 +397,34 @@ footer h4{font-family:var(--sans);font-weight:800;color:var(--gold);font-size:.9
 @media (prefers-color-scheme:dark){
   :root[data-theme=auto] .form-wa{background:var(--surf);border-color:var(--line)}
 }
+/* =====================================================================
+   22. MAKTABAH — cek ongkir & tombol Shopee
+   ===================================================================== */
+.ship-box{
+  background:var(--surf);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(20px,4vw,28px);box-shadow:0 24px 48px -28px var(--glow);
+  max-width:760px;margin:24px auto 0;text-align:left;
+}
+.ship-box h3{font-family:var(--sans);font-weight:800;font-size:1.05rem;margin:0 0 12px}
+.ship-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ship-box label{display:grid;gap:6px;font:700 .82rem var(--sans);color:var(--ink)}
+.ship-box select,.ship-box input{
+  width:100%;font:500 .95rem var(--sans);padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);
+}
+.ship-box select:focus,.ship-box input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 18%,transparent)}
+.ship-res{
+  margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--bg);
+  border:1px dashed var(--line);font-size:.93rem;color:var(--mut);
+}
+.ship-res b{color:var(--ink)}
+.ship-res .est{font:800 1.15rem var(--sans);color:var(--accent);display:block;margin-top:4px}
+.ship-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ship-note{font-size:.82rem;color:var(--mut);margin-top:10px}
+.btn-shopee{background:#ee4d2d;color:#fff;border-color:#ee4d2d}
+.btn-shopee:hover{background:#d8431f}
+@media (max-width:640px){.ship-grid{grid-template-columns:1fr}.ship-actions .btn{flex:1;justify-content:center}}
+/* tombol Shopee di kartu buku */
+.bk .pf{flex-wrap:wrap;gap:8px}
+.bk .pf .btn{flex:0 0 auto}
+.bk .pf .btn-shopee{order:2}
