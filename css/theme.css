@@ -272,7 +272,7 @@ footer h4{font-family:var(--sans);font-weight:800;color:var(--gold);font-size:.9
 }
 #mengapa .tile:hover{transform:none;border-color:var(--line);box-shadow:none}
 #mengapa .tile > *{min-width:0;max-width:100%}
-#mengapa .tile > b{grid-column:1;grid-row:1 / span 2;font:800 2.4rem/1 var(--sans);color:var(--gold);margin:0;letter-spacing:-.02em}
+#mengapa .tile > b{grid-column:1;grid-row:1 / span 2;font:700 1.05rem/1.1 var(--sans);color:var(--gold);margin:0;letter-spacing:.04em;min-width:2.1ch}
 #mengapa .tile > h3{grid-column:2;grid-row:1;font-family:var(--sans);font-weight:800;font-size:1.3rem;line-height:1.25;margin:0 0 2px;color:var(--hd);white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}
 #mengapa .tile > p{grid-column:2;grid-row:2;margin:0;max-width:62ch;color:var(--mut);white-space:normal;overflow-wrap:anywhere}
 
@@ -324,7 +324,7 @@ footer h4{font-family:var(--sans);font-weight:800;color:var(--gold);font-size:.9
   .wafab{display:none}
   .totop{right:16px!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
   #mengapa .tile{grid-template-columns:1fr;row-gap:6px;padding:20px 0}
-  #mengapa .tile > b{grid-column:1;grid-row:auto;font-size:2rem;margin-bottom:2px}
+  #mengapa .tile > b{grid-column:1;grid-row:auto;font-size:1rem;margin-bottom:2px}
   #mengapa .tile > h3{grid-column:1;grid-row:auto;font-size:1.18rem;margin:0}
   #mengapa .tile > p{grid-column:1;grid-row:auto;max-width:none}
   .menu,.nav.scrolled .menu{left:10px!important;right:10px!important;top:80px!important}
