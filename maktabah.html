@@ -68,8 +68,7 @@
 <li class="step reveal" style="background:var(--surf);border-color:var(--line);color:var(--ink)"><h3>Bayar &amp; terima</h3><p style="color:var(--mut)">Lakukan pembayaran sesuai arahan admin atau checkout di Shopee; buku dikirim ke alamat Anda.</p></li>
 </ol></div></section>
 
-<!-- CEK ONGKIR -->
-<section id="ongkir" class="alt"><div class="wrap"><p class="lab">Cek ongkir</p><h2 class="reveal">Estimasi ongkos kirim</h2><p class="sub reveal">Estimasi kasar dari Karawang ke kota tujuan. Angka final dikonfirmasi admin saat memesan (atau lihat ongkir real-time di Shopee).</p>
+<section id="ongkir" class="alt"><div class="wrap"><p class="lab">Cek ongkir</p><h2 class="reveal">Estimasi ongkos kirim</h2><p class="sub reveal">Estimasi kasar dari Karawang ke kota tujuan. Pilih ekspedisi; angka final dikonfirmasi admin (atau lihat ongkir real-time di Shopee).</p>
 <div class="ship-box" id="ship-box" data-origin="Karawang">
 <h3>Hitung estimasi</h3>
 <div class="ship-grid">
@@ -92,15 +91,26 @@
 <label>Jumlah Buku (eksemplar)
 <input id="ship-qty" type="number" min="1" value="1" inputmode="numeric">
 </label>
+<label>Ekspedisi
+<select id="ship-courier">
+<option value="jne">JNE</option>
+<option value="jnt">J&amp;T Express</option>
+<option value="sicepat">SiCepat</option>
+<option value="anteraja">AnterAja</option>
+<option value="pos">POS Indonesia</option>
+<option value="tiki">TIKI</option>
+<option value="ninja">Ninja Xpress</option>
+</select>
+</label>
 </div>
 <div class="ship-res" id="ship-res">
-Pilih kota tujuan dan jumlah buku untuk melihat estimasi.
+Pilih kota tujuan, jumlah buku, dan ekspedisi untuk melihat estimasi.
 </div>
 <div class="ship-actions">
 <a class="btn btn-p" id="ship-wa" href="https://wa.me/6285773353757?text=Assalamualaikum%2C%20saya%20ingin%20menanyakan%20ongkos%20kirim%20buku%20Nurul%20Bayan" target="_blank" rel="noopener">Tanya ongkir via WhatsApp</a>
 <a class="btn btn-shopee" href="https://shopee.co.id/" target="_blank" rel="noopener">Beli di Shopee</a>
 </div>
-<p class="ship-note">Estimasi memakai tarif reguler per ekspedisi (JNE/J&amp;T/SiCepat). Berat buku ±250 gram/eksemplar. Ongkir final mengikuti alamat lengkap dan ekspedisi yang dipilih.</p>
+<p class="ship-note">Estimasi memakai tarif reguler per ekspedisi. Berat buku ±250 gram/eksemplar. Ongkir final mengikuti alamat lengkap dan ekspedisi yang dipilih.</p>
 </div>
 </div></section>
 
