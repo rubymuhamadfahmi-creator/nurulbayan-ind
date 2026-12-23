@@ -70,7 +70,7 @@
               'Ekspedisi: ' + nama + '\n' +
               'Estimasi ongkir: ' + rp(terpilih.biaya) + '\n' +
               'Mohon info stok, total, dan rekening.';
-    wa.href = 'https://wa.me/6285773353757?text=' + encodeURIComponent(msg);
+    wa.href = 'https://wa.me/6281917012026?text=' + encodeURIComponent(msg);
   }
 
   city.addEventListener('change', hitung);
