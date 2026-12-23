@@ -15,7 +15,7 @@ window.NBI_PROMO={
  mulaiAcara:"2026-12-25T07:30:00+07:00",
  selesaiAcara:"2026-12-26T15:30:00+07:00",
  popup:true,
- poster:"img/flyer-daurah-25-26-des-2026.jpg",
+ poster:"img/brosur-daurah-25-26-des-2026.jpg",
  label:"Daurah Gratis",
  menu:"Daurah",
  judulKecil:"Kitab Fathurrahman fii Ta\u2019limi Kalimatil Qur\u2019an",
