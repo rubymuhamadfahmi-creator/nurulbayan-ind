@@ -180,6 +180,18 @@ dialog.pm .pphoto{width:110px;margin:0 auto 4px;border-radius:30px}
 .pdot{width:8px;height:8px;border-radius:50%;background:#ffd36b;animation:pulse 2s infinite}
 .menu a.promo-link{color:#ffd36b}
 @media (max-width:640px){.pbox{grid-template-columns:1fr}.pphoto{width:120px}.pcd div{min-width:58px}}
+.pposter{display:block;position:relative;z-index:1;width:clamp(260px,32vw,400px);border-radius:16px;overflow:hidden;box-shadow:0 24px 50px -20px rgba(0,0,0,.7)}
+.pposter img{display:block;width:100%;height:auto}
+dialog.pm.has-poster{width:fit-content;max-width:94vw;max-height:96vh;max-height:96dvh;overflow:auto;border-radius:0}
+dialog.pm.has-poster .pbox{display:flex;flex-direction:column;align-items:center;gap:12px;padding:46px 0 0;background:none;box-shadow:none;border:0;border-radius:0;overflow:visible}
+dialog.pm.has-poster .pbox::after{display:none}
+dialog.pm.has-poster .pposter{width:auto;margin:0;border-radius:14px}
+dialog.pm.has-poster .pposter img{width:auto;height:min(calc(100vh - 148px),115vw,900px);height:min(calc(100dvh - 148px),115vw,900px);min-height:320px}
+dialog.pm.has-poster .pact{margin:0;gap:8px;flex-wrap:nowrap}
+dialog.pm.has-poster .btn{padding:11px 18px;font-size:14px;white-space:nowrap}
+dialog.pm.has-poster .btn-g{background:#14241c;color:#fff}
+dialog.pm.has-poster .pmx{top:0;right:2px;background:rgba(0,0,0,.75);border:2px solid #fff}
+@media (max-width:760px){.promo .pbox{grid-template-columns:1fr}.promo .pposter{width:100%;max-width:420px;margin:0 auto}}
 .vframe.has-poster{background-size:cover;background-position:center;background-repeat:no-repeat}
 
 
