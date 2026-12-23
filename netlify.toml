@@ -60,8 +60,8 @@
   to = "/dauroh.html"
   status = 200
 [[redirects]]
-  from = "/maktabah"
-  to = "/maktabah.html"
+  from = "/anbi-store"
+  to = "/anbi-store.html"
   status = 200
 [[redirects]]
   from = "/wakaf"
